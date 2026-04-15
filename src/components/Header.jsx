@@ -11,6 +11,8 @@ export default function Header({
   onSubmit,
   theme,
   onToggleTheme,
+  onShare,
+  copiedHint,
   loading,
 }) {
   const [tickersInput, setTickersInput] = useState(tickers);
@@ -124,7 +126,7 @@ export default function Header({
         <div className="control-group">
           <label className="control-label">Lookback</label>
           <div className="btn-group">
-            {["1Y", "3Y", "5Y"].map((v) => (
+            {["1Y", "3Y", "5Y", "10Y", "20Y"].map((v) => (
               <button
                 key={v}
                 type="button"
@@ -164,6 +166,17 @@ export default function Header({
 
       {validationError && (
         <div className="header-validation mono">{validationError}</div>
+      )}
+
+      {onShare && (
+        <button onClick={onShare} className="share-btn" title="Copy shareable link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          {copiedHint ? "Copied" : "Share"}
+        </button>
       )}
 
       <button

@@ -8,17 +8,19 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { sparseTickFormatter } from "../utils";
+import { sparseTickFormatter, isoFormatDate } from "../utils";
 
 function VolTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
-  const val = payload[0]?.value;
   return (
     <div className="glass chart-tooltip">
-      <p className="tooltip-date">{label}</p>
-      <p className="mono" style={{ color: "var(--accent-2)" }}>
-        Vol: {val != null ? `${val.toFixed(2)}%` : "---"}
-      </p>
+      <p className="tooltip-date">{isoFormatDate(label)}</p>
+      {payload.map((p) => (
+        <div key={p.dataKey} className="tooltip-row">
+          <span style={{ color: p.color }}>{p.name}</span>
+          <span>{p.value != null ? `${p.value.toFixed(2)}%` : "---"}</span>
+        </div>
+      ))}
     </div>
   );
 }
